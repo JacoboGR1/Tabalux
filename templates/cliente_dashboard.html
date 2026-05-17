@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Portal Cliente - Tabalux SAS{% endblock %}
+
+{% block content %}
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen">
+    <!-- TopNavBar -->
+    <header class="fixed top-0 right-0 left-0 z-40 flex items-center justify-between px-md h-16 bg-surface border-b border-outline-variant shadow-sm">
+        <div class="flex items-center gap-md">
+            <div class="flex items-center gap-sm">
+                <div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+                </div>
+                <h1 class="text-headline-sm font-headline-sm font-bold text-primary">Tabalux SAS</h1>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-md">
+            <div class="flex items-center gap-sm">
+                <span class="text-body-sm font-body-sm text-on-surface-variant">{{ user.full_name }}</span>
+                <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed text-label-sm font-label-sm">
+                    {{ user.full_name[0] }}
+                </div>
+            </div>
+            <div class="w-px h-8 bg-outline-variant"></div>
+            <a href="/logout" class="text-label-md font-label-md text-error hover:underline flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]">logout</span>
+                Salir
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20 px-lg pb-xl max-w-[1200px] mx-auto">
+        <!-- Page Header -->
+        <div class="mb-lg">
+            <h2 class="text-headline-lg font-headline-lg text-on-surface mb-xs">Portal del Cliente</h2>
+            <p class="text-body-lg font-body-lg text-on-surface-variant">Crea y gestiona tus tickets de soporte</p>
+        </div>
+
+        <!-- Create Ticket Card -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm mb-lg">
+            <div class="flex items-center gap-sm mb-md">
+                <span class="material-symbols-outlined text-primary text-[28px]">add_circle</span>
+                <h3 class="text-headline-sm font-headline-sm text-on-surface">Crear Nuevo Ticket</h3>
+            </div>
+            
+            <form method="POST" action="/cliente/crear-ticket" class="flex flex-col gap-md">
+                <!-- Subject -->
+                <div class="flex flex-col gap-xs">
+                    <label class="font-label-md text-label-md text-on-surface" for="subject">Asunto *</label>
+                    <input 
+                        class="w-full px-sm py-sm bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" 
+                        id="subject" 
+                        name="subject" 
+                        placeholder="Ej: Problema con acceso al sistema"
+                        type="text"
+                        required
+                    />
+                </div>
+
+                <!-- Priority -->
+                <div class="flex flex-col gap-xs">
+                    <label class="font-label-md text-label-md text-on-surface" for="priority">Prioridad *</label>
+                    <select 
+                        class="w-full px-sm py-sm bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
+                        id="priority"
+                        name="priority"
+                        required
+                    >
+                        <option value="low">Baja</option>
+                        <option value="medium" selected>Media</option>
+                        <option value="high">Alta</option>
+                        <option value="critical">Crítica</option>
+                    </select>
+                </div>
+
+                <!-- Description -->
+                <div class="flex flex-col gap-xs">
+                    <label class="font-label-md text-label-md text-on-surface" for="description">Descripción *</label>
+                    <textarea 
+                        class="w-full px-sm py-sm bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors resize-none"
+                        id="description"
+                        name="description"
+                        rows="6"
+                        placeholder="Describe detalladamente el problema o solicitud..."
+                        required
+                    ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit"
+                    class="w-full md:w-auto bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-label-md text-label-md rounded-lg py-3 px-lg flex items-center justify-center gap-xs transition-colors shadow-sm"
+                >
+                    <span class="material-symbols-outlined text-[18px]">send</span>
+                    Crear Ticket
+                </button>
+            </form>
+        </div>
+
+        <!-- My Tickets List -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm">
+            <div class="p-md border-b border-outline-variant">
+                <h3 class="text-headline-sm font-headline-sm text-on-surface">Mis Tickets</h3>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-surface-container-low">
+                        <tr>
+                            <th class="py-3 px-md text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant">ID</th>
+                            <th class="py-3 px-md text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant">Asunto</th>
+                            <th class="py-3 px-md text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant">Prioridad</th>
+                            <th class="py-3 px-md text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant">Estado</th>
+                            <th class="py-3 px-md text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant">Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant">
+                        {% if tickets %}
+                            {% for ticket in tickets %}
+                            <tr class="hover:bg-surface-bright transition-colors cursor-pointer" onclick="window.location='/ticket/{{ ticket.id }}'">
+                                <td class="py-3 px-md text-body-sm font-body-sm text-outline">#{{ ticket.id }}</td>
+                                <td class="py-3 px-md text-body-sm font-body-sm text-on-surface font-medium">{{ ticket.subject }}</td>
+                                <td class="py-3 px-md">
+                                    <span class="inline-flex items-center gap-1 text-label-sm font-label-sm px-2 py-0.5 rounded-full
+                                        {% if ticket.priority == 'critical' %}text-error bg-error-container
+                                        {% elif ticket.priority == 'high' %}text-tertiary bg-tertiary-fixed
+                                        {% elif ticket.priority == 'medium' %}text-primary bg-primary-fixed
+                                        {% else %}text-secondary bg-secondary-container{% endif %}">
+                                        {{ ticket.priority_label }}
+                                    </span>
+                                </td>
+                                <td class="py-3 px-md text-body-sm font-body-sm text-on-surface">{{ ticket.status_label }}</td>
+                                <td class="py-3 px-md text-body-sm font-body-sm text-on-surface-variant">{{ ticket.created_at }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="py-8 px-md text-center text-body-md font-body-md text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-[48px] text-outline mb-sm block">inbox</span>
+                                    No tienes tickets creados aún. ¡Crea tu primer ticket arriba!
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mostrar notificación si hay mensaje de éxito
+    {% if success %}
+    Tabalux.showNotification('{{ success }}', 'success');
+    {% endif %}
+});
+</script>
+{% endblock %}
+{% endblock %}

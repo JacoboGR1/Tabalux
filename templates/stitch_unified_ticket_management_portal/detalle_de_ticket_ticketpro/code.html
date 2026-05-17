@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ticket View - Tabalux SAS</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "primary-fixed": "#dbe1ff",
+                        "tertiary-container": "#bc4800",
+                        "on-surface": "#191c1e",
+                        "on-primary-container": "#eeefff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#00174b",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#d3e4fe",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container": "#eceef0",
+                        "primary-container": "#2563eb",
+                        "tertiary": "#943700",
+                        "outline": "#737686",
+                        "secondary-container": "#d0e1fb",
+                        "tertiary-fixed": "#ffdbcd",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "outline-variant": "#c3c6d7",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fb",
+                        "secondary": "#505f76",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#0053db",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-background": "#191c1e",
+                        "on-tertiary-container": "#ffede6",
+                        "error": "#ba1a1a",
+                        "primary": "#004ac6",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-primary": "#b4c5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#54647a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-surface-variant": "#434655",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-fixed": "#360f00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "container-max": "1440px",
+                        "lg": "40px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "sidebar-width": "280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 bottom-0 w-[280px] z-50 flex flex-col py-md bg-surface-container-low border-r border-outline-variant">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">domain</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface leading-tight">Consulting Group</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Enterprise Tier</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary text-label-md font-label-md py-3 px-4 rounded-xl flex items-center justify-center gap-sm hover:bg-primary/90 transition-colors shadow-sm" style="display: none;">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Create New Ticket
+            </button>
+</div>
+<ul class="flex-1 flex flex-col pr-4">
+<li>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full ml-xs" href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+</li>
+<!-- Active Tab: All Tickets -->
+<li>
+<a class="flex items-center gap-sm bg-secondary-container text-on-secondary-container border-l-4 border-primary rounded-r-full py-3 px-md scale-[0.98] transition-transform duration-150" href="/tickets/all">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<span class="text-label-md font-label-md font-bold">All Tickets</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full ml-xs" href="/tickets/my-queue">
+<span class="material-symbols-outlined text-[20px]">assignment_ind</span>
+<span class="text-label-md font-label-md">My Queue</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full ml-xs" href="/reports">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full ml-xs" href="/team">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-label-md font-label-md">Team</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full ml-xs" href="/settings">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto px-md">
+<ul class="flex flex-col border-t border-outline-variant pt-md">
+<li>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-2 hover:bg-surface-container-high transition-all rounded-lg" href="/support">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span class="text-label-md font-label-md">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-2 hover:bg-surface-container-high transition-all rounded-lg" href="/logout">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="text-label-md font-label-md">Log Out</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-0 z-40 flex items-center justify-between px-md h-16 ml-[280px] bg-surface border-b border-outline-variant shadow-sm">
+<!-- Left: Logo/Home Button -->
+<div class="flex items-center gap-md">
+<a href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}" class="flex items-center gap-sm hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">home</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary">Tabalux SAS</span>
+</a>
+</div>
+<!-- Center: Search -->
+<div class="flex items-center flex-1 max-w-lg mx-auto">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-full py-2 pl-10 pr-4 text-body-sm font-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-outline" placeholder="Search tickets, clients..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="w-px h-8 bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-sm cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="Profile" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of an executive user in a light-filled office setting. The lighting is soft and natural, emphasizing a clean, corporate aesthetic. The overall mood is confident and reliable, matching the corporate minimalist UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB3lbw-48339rd7iXW0_xRO8CDbcqdp5yeAVewCDAu28c78Swe6DYDO6ayKTU7r8FUvIR4QKwwpVp0Elp9hqRu9yLEoGPdIpXnsi_4sY6zSl5504O3y1h1epndOTBqGDQXmVj8lgRAaNSOl8MsTFqn2ZcBTFVx85OBJjjuEm0_iLv2Bs21tRlTf-VCVccxmceO1Hd5DAqQK5QonVkFvGoOcJV-Jg26zW7TGLgPG6uH5JrQ1j1foMAn9uydj47VK71CPhgVPoFehYlO"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[280px] mt-16 p-lg">
+<div class="max-w-[1200px] mx-auto">
+<!-- Page Header & Actions -->
+<div class="flex items-start justify-between mb-lg">
+<div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mb-2">
+<a class="hover:text-primary transition-colors" href="/tickets/all">All Tickets</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface">INC-8402</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Database performance degradation during peak hours</h2>
+</div>
+<div class="flex items-center gap-sm">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface text-label-md font-label-md hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                        Edit
+                    </button>
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface text-label-md font-label-md hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                        Reassign
+                    </button>
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-error text-label-md font-label-md hover:bg-error-container hover:border-error-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+                        Escalate
+                    </button>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md font-label-md hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                        Close Ticket
+                    </button>
+</div>
+</div>
+<!-- Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column (Main details & activity) -->
+<div class="col-span-8 space-y-md">
+<!-- Description Card -->
+<div class="bg-surface-container-lowest border border-outline-variant shadow-sm rounded-xl p-md">
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">description</span>
+                            Description
+                        </h3>
+<div class="text-body-md font-body-md text-on-surface-variant space-y-4">
+<p>Client reports significant latency when accessing the core reporting module between 2:00 PM and 4:00 PM EST over the past three days. API timeout errors are frequent.</p>
+<p>Initial diagnostics show CPU utilization on DB-Cluster-02 spiking to 98% during these windows. Suspected cause: unoptimized query from the new analytics dashboard release.</p>
+</div>
+</div>
+<!-- Activity Timeline -->
+<div class="bg-surface-container-lowest border border-outline-variant shadow-sm rounded-xl p-md">
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">history</span>
+                            Activity Timeline
+                        </h3>
+<div class="relative pl-6 space-y-6 before:absolute before:inset-y-0 before:left-[11px] before:w-px before:bg-outline-variant">
+<!-- Timeline Item -->
+<div class="relative">
+<span class="absolute -left-[29px] top-1 w-6 h-6 rounded-full bg-surface-container-lowest border-2 border-primary flex items-center justify-center">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+</span>
+<div class="flex justify-between items-start mb-1">
+<span class="text-label-md font-label-md text-on-surface">Status changed to In Progress</span>
+<span class="text-label-sm font-label-sm text-outline">2 hours ago</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">by System Admin</p>
+</div>
+<!-- Timeline Item -->
+<div class="relative">
+<span class="absolute -left-[29px] top-1 w-6 h-6 rounded-full bg-surface-container-lowest border-2 border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-outline">person_add</span>
+</span>
+<div class="flex justify-between items-start mb-1">
+<span class="text-label-md font-label-md text-on-surface">Reassigned to DBA Team</span>
+<span class="text-label-sm font-label-sm text-outline">4 hours ago</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">by Support T1</p>
+</div>
+</div>
+</div>
+<!-- Comments Section -->
+<div class="bg-surface-container-lowest border border-outline-variant shadow-sm rounded-xl p-md">
+<div class="flex items-center justify-between mb-md">
+<h3 class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">forum</span>
+                                Comments
+                            </h3>
+<div class="flex bg-surface-container p-1 rounded-lg">
+<button class="px-3 py-1 rounded-md bg-surface-container-lowest shadow-sm text-label-sm font-label-sm text-on-surface">Internal</button>
+<button class="px-3 py-1 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface">Public</button>
+</div>
+</div>
+<!-- Comment Input -->
+<div class="mb-lg border border-outline-variant rounded-lg focus-within:border-primary focus-within:ring-1 focus-within:ring-primary overflow-hidden">
+<textarea class="w-full bg-transparent border-none p-3 text-body-md font-body-md text-on-surface focus:ring-0 resize-none min-h-[100px]" placeholder="Add an internal note..."></textarea>
+<div class="bg-surface-container-low px-3 py-2 flex items-center justify-between border-t border-outline-variant">
+<div class="flex gap-2 text-outline">
+<button class="hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">attach_file</span></button>
+<button class="hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">format_bold</span></button>
+</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-lg text-label-md font-label-md">Post Note</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Meta info, client, files) -->
+<div class="col-span-4 space-y-md">
+<!-- Ticket Meta Card -->
+<div class="bg-surface-container-lowest border border-outline-variant shadow-sm rounded-xl p-md">
+<h4 class="text-label-sm font-label-sm text-outline uppercase tracking-wider mb-4">Ticket Details</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Status</span>
+<span class="px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">In Progress</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Priority</span>
+<span class="px-2.5 py-1 rounded-md bg-error-container text-on-error-container text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> High
+                                </span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Assignee</span>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed text-label-sm font-label-sm">DB</div>
+<span class="text-label-md font-label-md text-on-surface">DBA Team</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Created</span>
+<span class="text-label-md font-label-md text-on-surface">Oct 24, 09:15 AM</span>
+</div>
+</div>
+</div>
+<!-- Client Info Card -->
+<div class="bg-surface-container-lowest border border-outline-variant shadow-sm rounded-xl p-md">
+<h4 class="text-label-sm font-label-sm text-outline uppercase tracking-wider mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">domain</span> Client Information
+                        </h4>
+<div>
+<p class="text-headline-sm font-headline-sm text-on-surface">Acme Corporation</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-4">Enterprise SaaS Plan</p>
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-outline">person</span>
+                                    Sarah Jenkins (CTO)
+                                </div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-outline">mail</span>
+                                    s.jenkins@acmecorp.com
+                                </div>
+</div>
+</div>
+</div>
+<!-- Attachments Card -->
+<div class="bg-surface-container-lowest border border-outline-variant shadow-sm rounded-xl p-md">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-label-sm font-label-sm text-outline uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">attachment</span> Attachments
+                            </h4>
+<button class="text-primary hover:underline text-label-sm font-label-sm">Add File</button>
+</div>
+<ul class="space-y-2">
+<li class="flex items-center justify-between p-2 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">insert_drive_file</span>
+<div>
+<p class="text-label-md font-label-md text-on-surface">db_log_dump.txt</p>
+<p class="text-label-sm font-label-sm text-outline">2.4 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">download</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- JavaScript Files -->
+<script src="/static/js/app.js"></script>
+<script src="/static/js/sidebar-navigation.js"></script>
+<script src="/static/js/dashboard-interactions.js"></script>
+</main>
+</body></html>

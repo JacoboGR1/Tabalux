@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Statistics &amp; Analytics - Tabalux SAS</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "primary-fixed": "#dbe1ff",
+                        "tertiary-container": "#bc4800",
+                        "on-surface": "#191c1e",
+                        "on-primary-container": "#eeefff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#00174b",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#d3e4fe",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container": "#eceef0",
+                        "primary-container": "#2563eb",
+                        "tertiary": "#943700",
+                        "outline": "#737686",
+                        "secondary-container": "#d0e1fb",
+                        "tertiary-fixed": "#ffdbcd",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "outline-variant": "#c3c6d7",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fb",
+                        "secondary": "#505f76",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#0053db",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-background": "#191c1e",
+                        "on-tertiary-container": "#ffede6",
+                        "error": "#ba1a1a",
+                        "primary": "#004ac6",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-primary": "#b4c5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#54647a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-surface-variant": "#434655",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-fixed": "#360f00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "container-max": "1440px",
+                        "lg": "40px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "sidebar-width": "280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low text-primary docked fixed left-0 top-0 h-full w-[280px] border-r border-outline-variant flat no shadows fixed left-0 top-0 bottom-0 w-[280px] z-50 flex flex-col py-md">
+<!-- Header -->
+<div class="px-md mb-xl flex flex-col gap-xs">
+<div class="h-12 w-12 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center mb-sm overflow-hidden">
+<span class="material-symbols-outlined text-primary text-[32px]">apartment</span>
+</div>
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface">Consulting Group</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Enterprise Tier</p>
+</div>
+<!-- Main Tabs -->
+<div class="flex-1 flex flex-col gap-xs pr-sm">
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/tickets/all">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="text-label-md font-label-md">All Tickets</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/tickets/my-queue">
+<span class="material-symbols-outlined">assignment_ind</span>
+<span class="text-label-md font-label-md">My Queue</span>
+</a>
+<a class="flex items-center gap-sm bg-secondary-container text-on-secondary-container border-l-4 border-primary rounded-r-full py-3 px-md scale-[0.98] transition-transform duration-150" href="/reports">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-label-md font-label-md font-bold">Reports</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/team">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-md font-label-md">Team</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/settings">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="px-md mb-lg" style="display: none;">
+<button class="w-full bg-primary text-on-primary text-label-md font-label-md py-sm rounded-lg hover:bg-surface-tint transition-colors shadow-sm flex items-center justify-center gap-base">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Create New Ticket
+            </button>
+</div>
+<!-- Footer Tabs -->
+<div class="flex flex-col gap-xs pr-sm border-t border-outline-variant pt-sm">
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/support">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="text-label-md font-label-md">Support</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/logout">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Log Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col ml-[280px] bg-background">
+<!-- TopNavBar -->
+<header class="bg-surface text-primary docked full-width top-0 border-b border-outline-variant shadow-sm fixed top-0 right-0 left-0 z-40 flex items-center justify-between px-md h-16 ml-[280px]">
+<div class="flex items-center gap-lg">
+<a href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}" class="flex items-center gap-sm hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">home</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary">Tabalux SAS</span>
+</a>
+<!-- Search Bar (on_left) -->
+<div class="relative hidden lg:block w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full text-body-sm font-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search tickets, reports, users..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions & Profile -->
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="ml-base h-8 w-8 rounded-full bg-secondary-container border border-outline-variant overflow-hidden cursor-pointer">
+<img alt="Executive User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate executive user, softly lit with a neutral background, conveying trust and authority in a minimalist setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcmwFcoLsb7xnC6o6VZug0y_zxHoKrap8lKUc3vkWZj2_Sb6_EPXLv0HqDiB6KDhmbjKrKR7PfgMn7HLZ-7e4X8dekD3n08Wug-XZT74r-CqLVCYXfR2C18bmXfpCm-utcDeAnEjeTXgq9LgJ3yTh62e3U0CPxKrREe_XNNtBy_E8aGgO2j0HgR9vVUcw_4iEPzaNloEv-eiDbPd3E41kruW-XYUPylpMd2LBbN937SbqdD-NexYFxZNtdji7Rs2K9ogcW8ZgniC7S"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<main class="flex-1 overflow-y-auto mt-16 p-lg">
+<div class="max-w-[container-max] mx-auto">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-lg">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Statistics &amp; Analytics</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-xs">Deep dive into performance metrics and historical trends.</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-base px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                            Export PDF
+                        </button>
+<button class="flex items-center gap-base px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">table_view</span>
+                            Export Excel
+                        </button>
+</div>
+</div>
+<!-- Advanced Filtering Bento -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-md mb-lg flex flex-col gap-md">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-sm">
+<div class="flex items-center gap-base text-on-surface">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<h3 class="text-label-md font-label-md font-bold uppercase tracking-wider">Advanced Filtering</h3>
+</div>
+<button class="text-primary text-label-md font-label-md hover:underline">Clear All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-md">
+<!-- Filter Group 1 -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Date Range</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm font-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary pr-8">
+<option>Last 30 Days</option>
+<option>Last Quarter</option>
+<option>Year to Date</option>
+<option>Custom Range...</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Filter Group 2 -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Ticket Status</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm font-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary pr-8">
+<option>All Statuses</option>
+<option>Open &amp; Pending</option>
+<option>Resolved</option>
+<option>Escalated</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Filter Group 3 -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Consultant</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm font-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary pr-8">
+<option>All Consultants</option>
+<option>Sarah Jenkins</option>
+<option>David Chen</option>
+<option>Marcus Aurelius</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Filter Group 4 -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Priority Level</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm font-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary pr-8">
+<option>All Priorities</option>
+<option>P1 - Critical</option>
+<option>P2 - High</option>
+<option>P3 - Normal</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Filter Group 5 (Action) -->
+<div class="flex flex-col justify-end">
+<button class="w-full bg-primary text-on-primary text-label-md font-label-md py-2 rounded-lg hover:bg-surface-tint transition-colors shadow-sm">
+                                Apply Filters
+                            </button>
+</div>
+</div>
+</section>
+<!-- Analytics Bento Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Volume Trends (Line Chart) -->
+<div class="col-span-12 xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-md flex flex-col h-[420px]">
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Volume Trends</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Inbound vs Outbound over time</p>
+</div>
+<div class="flex bg-surface-container-low rounded-lg p-1 border border-outline-variant">
+<button class="px-3 py-1 text-label-sm font-label-sm rounded-md text-on-surface-variant hover:text-on-surface transition-colors">Daily</button>
+<button class="px-3 py-1 text-label-sm font-label-sm rounded-md bg-surface-container-lowest shadow-sm text-on-surface font-bold border border-outline-variant">Weekly</button>
+<button class="px-3 py-1 text-label-sm font-label-sm rounded-md text-on-surface-variant hover:text-on-surface transition-colors">Monthly</button>
+</div>
+</div>
+<!-- Faux Line Chart Area -->
+<div class="flex-1 relative border-l border-b border-surface-container-high pb-4 pl-4 flex items-end">
+<!-- Y Axis Labels -->
+<div class="absolute left-[-30px] top-0 bottom-0 flex flex-col justify-between text-label-sm font-label-sm text-on-surface-variant py-4">
+<span>1k</span>
+<span>750</span>
+<span>500</span>
+<span>250</span>
+<span>0</span>
+</div>
+<!-- X Axis Grid Lines (faint) -->
+<div class="absolute inset-0 pl-4 pb-4 flex justify-between">
+<div class="w-full h-px bg-surface-container-high absolute top-[20%]"></div>
+<div class="w-full h-px bg-surface-container-high absolute top-[40%]"></div>
+<div class="w-full h-px bg-surface-container-high absolute top-[60%]"></div>
+<div class="w-full h-px bg-surface-container-high absolute top-[80%]"></div>
+</div>
+<!-- Lines (SVG approximation) -->
+<svg class="w-full h-full relative z-10" preserveaspectratio="none" viewbox="0 0 100 100">
+<polyline fill="none" points="0,80 15,60 30,70 45,40 60,50 75,20 90,30 100,10" stroke="#004ac6" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+<polyline fill="none" points="0,90 15,85 30,88 45,70 60,75 75,50 90,60 100,40" stroke="#b4c5ff" stroke-dasharray="4" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+</svg>
+<!-- Legend -->
+<div class="absolute top-0 right-4 flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Inbound</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary-fixed-dim"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Resolved</span>
+</div>
+</div>
+</div>
+<!-- X Axis Labels -->
+<div class="flex justify-between pl-4 mt-2 text-label-sm font-label-sm text-on-surface-variant">
+<span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span>
+</div>
+</div>
+<!-- Performance by Consultant (Bar Chart) -->
+<div class="col-span-12 xl:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-md flex flex-col h-[420px]">
+<div class="mb-lg">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Consultant Performance</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Tickets resolved this period</p>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-3 pb-2">
+<!-- Bar 1 -->
+<div class="flex items-center gap-3">
+<div class="w-24 text-label-sm font-label-sm text-on-surface truncate">S. Jenkins</div>
+<div class="flex-1 h-6 bg-surface-container-low rounded-r-md relative">
+<div class="absolute left-0 top-0 bottom-0 bg-primary rounded-r-md" style="width: 90%;"></div>
+</div>
+<div class="w-8 text-right text-label-sm font-label-sm text-on-surface-variant">142</div>
+</div>
+<!-- Bar 2 -->
+<div class="flex items-center gap-3">
+<div class="w-24 text-label-sm font-label-sm text-on-surface truncate">D. Chen</div>
+<div class="flex-1 h-6 bg-surface-container-low rounded-r-md relative">
+<div class="absolute left-0 top-0 bottom-0 bg-primary rounded-r-md" style="width: 75%;"></div>
+</div>
+<div class="w-8 text-right text-label-sm font-label-sm text-on-surface-variant">118</div>
+</div>
+<!-- Bar 3 -->
+<div class="flex items-center gap-3">
+<div class="w-24 text-label-sm font-label-sm text-on-surface truncate">M. Aurelius</div>
+<div class="flex-1 h-6 bg-surface-container-low rounded-r-md relative">
+<div class="absolute left-0 top-0 bottom-0 bg-primary rounded-r-md" style="width: 60%;"></div>
+</div>
+<div class="w-8 text-right text-label-sm font-label-sm text-on-surface-variant">95</div>
+</div>
+<!-- Bar 4 -->
+<div class="flex items-center gap-3">
+<div class="w-24 text-label-sm font-label-sm text-on-surface truncate">L. Croft</div>
+<div class="flex-1 h-6 bg-surface-container-low rounded-r-md relative">
+<div class="absolute left-0 top-0 bottom-0 bg-secondary-container rounded-r-md" style="width: 45%;"></div>
+</div>
+<div class="w-8 text-right text-label-sm font-label-sm text-on-surface-variant">72</div>
+</div>
+<!-- Bar 5 -->
+<div class="flex items-center gap-3">
+<div class="w-24 text-label-sm font-label-sm text-on-surface truncate">T. Stark</div>
+<div class="flex-1 h-6 bg-surface-container-low rounded-r-md relative">
+<div class="absolute left-0 top-0 bottom-0 bg-secondary-container rounded-r-md" style="width: 30%;"></div>
+</div>
+<div class="w-8 text-right text-label-sm font-label-sm text-on-surface-variant">45</div>
+</div>
+</div>
+</div>
+<!-- Historical Comparison (Deep Dive) -->
+<div class="col-span-12 xl:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-md flex flex-col h-[380px]">
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Historical Comparison</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Resolution Time YoY (Hours)</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">more_vert</span>
+</div>
+<div class="flex-1 flex items-end justify-around border-b border-surface-container-high pb-2 pt-8">
+<!-- Group Q1 -->
+<div class="flex gap-2 items-end h-full">
+<div class="w-8 bg-surface-container-highest rounded-t-sm h-[60%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-label-sm font-label-sm hidden group-hover:block text-on-surface bg-surface-container-lowest border border-outline p-1 rounded z-10">48h</div>
+</div>
+<div class="w-8 bg-primary rounded-t-sm h-[40%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-label-sm font-label-sm hidden group-hover:block text-on-surface bg-surface-container-lowest border border-outline p-1 rounded z-10">32h</div>
+</div>
+</div>
+<!-- Group Q2 -->
+<div class="flex gap-2 items-end h-full">
+<div class="w-8 bg-surface-container-highest rounded-t-sm h-[55%]"></div>
+<div class="w-8 bg-primary rounded-t-sm h-[35%]"></div>
+</div>
+<!-- Group Q3 -->
+<div class="flex gap-2 items-end h-full">
+<div class="w-8 bg-surface-container-highest rounded-t-sm h-[70%]"></div>
+<div class="w-8 bg-primary rounded-t-sm h-[45%]"></div>
+</div>
+<!-- Group Q4 -->
+<div class="flex gap-2 items-end h-full">
+<div class="w-8 bg-surface-container-highest rounded-t-sm h-[50%]"></div>
+<div class="w-8 bg-primary rounded-t-sm h-[25%]"></div>
+</div>
+</div>
+<div class="flex justify-around mt-2 text-label-sm font-label-sm text-on-surface-variant">
+<span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span>
+</div>
+<div class="flex justify-center gap-6 mt-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-surface-container-highest"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Last Year</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-primary"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">This Year</span>
+</div>
+</div>
+</div>
+<!-- SLA Adherence -->
+<div class="col-span-12 xl:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-md flex flex-col h-[380px]">
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">SLA Adherence</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">By Department</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">more_vert</span>
+</div>
+<div class="flex-1 flex flex-col justify-center gap-6">
+<!-- Dept 1 -->
+<div>
+<div class="flex justify-between text-label-md font-label-md mb-1">
+<span class="text-on-surface">IT Support</span>
+<span class="text-on-surface font-bold">94.2%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 94.2%"></div>
+</div>
+</div>
+<!-- Dept 2 -->
+<div>
+<div class="flex justify-between text-label-md font-label-md mb-1">
+<span class="text-on-surface">Human Resources</span>
+<span class="text-on-surface font-bold">88.5%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 88.5%"></div>
+</div>
+</div>
+<!-- Dept 3 -->
+<div>
+<div class="flex justify-between text-label-md font-label-md mb-1">
+<span class="text-on-surface">Facilities</span>
+<span class="text-on-surface font-bold">98.1%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 98.1%"></div>
+</div>
+</div>
+<!-- Dept 4 -->
+<div>
+<div class="flex justify-between text-label-md font-label-md mb-1">
+<span class="text-on-surface">Finance Operations</span>
+<span class="text-on-error font-bold text-error">76.3%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 76.3%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- JavaScript Files -->
+<script src="/static/js/app.js"></script>
+<script src="/static/js/sidebar-navigation.js"></script>
+<script src="/static/js/dashboard-interactions.js"></script>
+</div>
+</body></html>

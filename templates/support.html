@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Soporte - Tabalux S.A.S.</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="{{ url_for('static', path='/js/tailwind-config.js') }}"></script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased">
+    <!-- SideNavBar -->
+    <nav class="hidden md:flex fixed left-0 top-0 h-full w-[280px] border-r border-outline-variant bg-surface-container-low flex flex-col py-md z-50">
+        <div class="px-md mb-lg">
+            <h1 class="text-headline-md font-headline-md font-bold text-on-surface">Tabalux S.A.S.</h1>
+            <p class="text-body-sm font-body-sm text-on-surface-variant mt-xs">Sistema de Tickets</p>
+        </div>
+        
+        <ul class="flex flex-col flex-1 gap-xs mt-sm text-label-md font-label-md">
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                    Dashboard
+                </a>
+            </li>
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/tickets/all">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">confirmation_number</span>
+                    All Tickets
+                </a>
+            </li>
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/tickets/my-queue">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">assignment_ind</span>
+                    My Queue
+                </a>
+            </li>
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/reports">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+                    Reports
+                </a>
+            </li>
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/team">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span>
+                    Team
+                </a>
+            </li>
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/settings">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                    Settings
+                </a>
+            </li>
+        </ul>
+        
+        <ul class="flex flex-col gap-xs mt-auto text-label-md font-label-md">
+            <li class="pr-md bg-primary-container rounded-r-full">
+                <a class="flex items-center gap-sm text-on-primary-container py-3 px-md" href="/support">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">contact_support</span>
+                    Support
+                </a>
+            </li>
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/logout">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span>
+                    Log Out
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- TopNavBar -->
+    <header class="fixed top-0 right-0 left-0 z-40 flex items-center justify-between px-md h-16 ml-0 md:ml-[280px] bg-surface border-b border-outline-variant shadow-sm">
+        <div class="flex items-center gap-md">
+            <a href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}" class="flex items-center gap-sm hover:opacity-80 transition-opacity">
+                <span class="material-symbols-outlined text-primary">home</span>
+                <span class="text-headline-sm font-headline-sm font-bold text-primary">Tabalux S.A.S.</span>
+            </a>
+        </div>
+        
+        <div class="flex items-center gap-md ml-auto">
+            <div class="flex items-center gap-sm">
+                <p class="text-label-md font-label-md text-on-surface font-bold">{{ user.full_name or user.username }}</p>
+                <p class="text-label-sm font-label-sm text-on-surface-variant">{{ user.role|title }}</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="ml-0 md:ml-[280px] mt-16 p-md md:p-lg min-h-screen pb-xl">
+        <div class="mb-lg">
+            <h2 class="text-headline-lg font-headline-lg text-on-surface">Centro de Soporte</h2>
+            <p class="text-body-md font-body-md text-on-surface-variant mt-xs">Encuentra ayuda y recursos para usar el sistema</p>
+        </div>
+
+        <!-- Quick Contact Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-lg">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-sm mb-sm">
+                    <span class="material-symbols-outlined text-primary text-[32px]">email</span>
+                    <h3 class="text-headline-sm font-headline-sm text-on-surface">Email</h3>
+                </div>
+                <p class="text-body-md text-on-surface-variant mb-sm">Contáctanos por correo electrónico</p>
+                <a href="mailto:soporte@tabalux.com" class="text-primary hover:underline text-body-md font-bold">soporte@tabalux.com</a>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-sm mb-sm">
+                    <span class="material-symbols-outlined text-primary text-[32px]">phone</span>
+                    <h3 class="text-headline-sm font-headline-sm text-on-surface">Teléfono</h3>
+                </div>
+                <p class="text-body-md text-on-surface-variant mb-sm">Llámanos de Lunes a Viernes</p>
+                <a href="tel:+573001234567" class="text-primary hover:underline text-body-md font-bold">+57 300 123 4567</a>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-sm mb-sm">
+                    <span class="material-symbols-outlined text-primary text-[32px]">schedule</span>
+                    <h3 class="text-headline-sm font-headline-sm text-on-surface">Horario</h3>
+                </div>
+                <p class="text-body-md text-on-surface-variant mb-sm">Estamos disponibles</p>
+                <p class="text-body-md font-bold">Lun - Vie: 8:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden mb-lg">
+            <div class="p-md border-b border-outline-variant">
+                <h3 class="text-headline-sm font-headline-sm text-on-surface">Preguntas Frecuentes</h3>
+            </div>
+            <div class="divide-y divide-outline-variant">
+                <details class="group">
+                    <summary class="flex items-center justify-between p-md cursor-pointer hover:bg-surface-container-low transition-colors">
+                        <span class="text-body-md font-bold">¿Cómo creo un nuevo ticket?</span>
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                    </summary>
+                    <div class="px-md pb-md text-body-md text-on-surface-variant">
+                        Para crear un nuevo ticket, haz clic en el botón "Crear Ticket" en el dashboard. Completa el formulario con el asunto, descripción y prioridad del ticket. El sistema asignará automáticamente el ticket a un consultor disponible.
+                    </div>
+                </details>
+
+                <details class="group">
+                    <summary class="flex items-center justify-between p-md cursor-pointer hover:bg-surface-container-low transition-colors">
+                        <span class="text-body-md font-bold">¿Cómo cambio mi contraseña?</span>
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                    </summary>
+                    <div class="px-md pb-md text-body-md text-on-surface-variant">
+                        Ve a Configuración > Seguridad. Ingresa tu contraseña actual, luego tu nueva contraseña dos veces para confirmar. Haz clic en "Cambiar Contraseña" para guardar los cambios.
+                    </div>
+                </details>
+
+                <details class="group">
+                    <summary class="flex items-center justify-between p-md cursor-pointer hover:bg-surface-container-low transition-colors">
+                        <span class="text-body-md font-bold">¿Cómo veo mis tickets asignados?</span>
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                    </summary>
+                    <div class="px-md pb-md text-body-md text-on-surface-variant">
+                        Haz clic en "My Queue" en el menú lateral para ver todos los tickets que te han sido asignados. Puedes filtrarlos por estado, prioridad o fecha.
+                    </div>
+                </details>
+
+                <details class="group">
+                    <summary class="flex items-center justify-between p-md cursor-pointer hover:bg-surface-container-low transition-colors">
+                        <span class="text-body-md font-bold">¿Cómo actualizo el estado de un ticket?</span>
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                    </summary>
+                    <div class="px-md pb-md text-body-md text-on-surface-variant">
+                        Abre el ticket haciendo clic en su ID. En la página de detalles, encontrarás opciones para cambiar el estado, agregar comentarios y actualizar la información del ticket.
+                    </div>
+                </details>
+
+                <details class="group">
+                    <summary class="flex items-center justify-between p-md cursor-pointer hover:bg-surface-container-low transition-colors">
+                        <span class="text-body-md font-bold">¿Cómo genero reportes?</span>
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                    </summary>
+                    <div class="px-md pb-md text-body-md text-on-surface-variant">
+                        Ve a la sección "Reports" en el menú lateral. Allí encontrarás estadísticas detalladas y podrás exportar reportes en diferentes formatos (PDF, Excel, CSV).
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- Resources Section -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-primary text-[32px]">menu_book</span>
+                    <h3 class="text-headline-sm font-headline-sm text-on-surface">Documentación</h3>
+                </div>
+                <p class="text-body-md text-on-surface-variant mb-md">Accede a guías detalladas y tutoriales sobre cómo usar el sistema.</p>
+                <button class="flex items-center gap-xs px-md py-sm bg-primary text-on-primary rounded-lg text-label-md shadow-sm hover:bg-surface-tint transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                    Ver Documentación
+                </button>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-primary text-[32px]">video_library</span>
+                    <h3 class="text-headline-sm font-headline-sm text-on-surface">Video Tutoriales</h3>
+                </div>
+                <p class="text-body-md text-on-surface-variant mb-md">Aprende con videos paso a paso sobre las funcionalidades del sistema.</p>
+                <button class="flex items-center gap-xs px-md py-sm bg-primary text-on-primary rounded-lg text-label-md shadow-sm hover:bg-surface-tint transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">play_circle</span>
+                    Ver Videos
+                </button>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden mt-lg">
+            <div class="p-md border-b border-outline-variant">
+                <h3 class="text-headline-sm font-headline-sm text-on-surface">Enviar Mensaje de Soporte</h3>
+                <p class="text-body-sm text-on-surface-variant mt-xs">¿No encontraste lo que buscabas? Contáctanos directamente</p>
+            </div>
+            <div class="p-md">
+                <form class="space-y-md">
+                    <div>
+                        <label class="block text-label-md font-label-md text-on-surface mb-xs">Asunto</label>
+                        <input type="text" placeholder="Describe brevemente tu consulta" class="w-full px-sm py-sm border border-outline-variant rounded-lg text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+                    </div>
+                    <div>
+                        <label class="block text-label-md font-label-md text-on-surface mb-xs">Categoría</label>
+                        <select class="w-full px-sm py-sm border border-outline-variant rounded-lg text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                            <option>Problema Técnico</option>
+                            <option>Pregunta sobre Funcionalidad</option>
+                            <option>Solicitud de Mejora</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-label-md font-label-md text-on-surface mb-xs">Mensaje</label>
+                        <textarea rows="5" placeholder="Describe tu consulta en detalle..." class="w-full px-sm py-sm border border-outline-variant rounded-lg text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-none"></textarea>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-md py-sm bg-primary text-on-primary rounded-lg text-label-md shadow-sm hover:bg-surface-tint transition-colors">
+                            Enviar Mensaje
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

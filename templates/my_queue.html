@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Queue - Tabalux SAS</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    .animate-spin {
+        animation: spin 1s linear infinite;
+    }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e0e3e5",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary-container": "#bc4800",
+                    "on-surface": "#191c1e",
+                    "on-primary-container": "#eeefff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#00174b",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary-fixed": "#d3e4fe",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-container": "#eceef0",
+                    "primary-container": "#2563eb",
+                    "tertiary": "#943700",
+                    "outline": "#737686",
+                    "secondary-container": "#d0e1fb",
+                    "tertiary-fixed": "#ffdbcd",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "outline-variant": "#c3c6d7",
+                    "inverse-surface": "#2d3133",
+                    "background": "#f7f9fb",
+                    "secondary": "#505f76",
+                    "surface-dim": "#d8dadc",
+                    "surface-tint": "#0053db",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#0b1c30",
+                    "on-background": "#191c1e",
+                    "on-tertiary-container": "#ffede6",
+                    "error": "#ba1a1a",
+                    "primary": "#004ac6",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-bright": "#f7f9fb",
+                    "inverse-primary": "#b4c5ff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#54647a",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "on-surface-variant": "#434655",
+                    "on-primary": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "on-tertiary-fixed": "#360f00"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+                },
+                "spacing": {
+                    "sm": "12px",
+                    "container-max": "1440px",
+                    "lg": "40px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "xl": "64px",
+                    "md": "24px",
+                    "sidebar-width": "280px"
+                },
+                "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+                },
+                "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                }
+            }
+        }
+    }
+</script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen">
+<!-- SideNavBar Component -->
+<nav class="fixed left-0 top-0 bottom-0 w-[280px] z-50 flex flex-col py-md bg-surface-container-low border-r border-outline-variant">
+    <!-- Header -->
+    <div class="px-md mb-lg flex items-center gap-sm">
+        <img alt="Organization Logo" class="w-10 h-10 rounded-full object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_XW51BYLD19VLAIW2dB3FdTHHwVCTWjUM4H1TxIFo3mXPh24DH1wGnKWdxHqzN6MrBMfWwq0NcHblbR0E4CwSvt4LfD3H3mzvJt3EOLom2pAVTcsfSkSIbVZKkQb4RZ3Z8vJrm6orZ_7EiDht05WRK771z9fMbQ2g09UIqU5ePy0Kpx1EC2Nyv4w31Nus37YkvvJjBFDmkwwqNQBHil1ZJ8JadD3c-a5vIJYNxz1wcUNZYPWCcr_0bHc-yd14YXdho_zxYqOn80-5"/>
+        <div>
+            <h2 class="text-headline-md font-headline-md font-bold text-on-surface">Consulting Group</h2>
+            <p class="text-label-sm font-label-sm text-on-surface-variant uppercase">Enterprise Tier</p>
+        </div>
+    </div>
+    
+    <!-- Main Navigation -->
+    <ul class="flex flex-col flex-grow pr-md">
+        <li>
+            <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md text-label-md font-label-md hover:bg-surface-container-high transition-all" href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}">
+                <span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+        </li>
+        <li>
+            <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md text-label-md font-label-md hover:bg-surface-container-high transition-all" href="/tickets/all">
+                <span class="material-symbols-outlined">confirmation_number</span>
+                All Tickets
+            </a>
+        </li>
+        <li>
+            <!-- Active Tab: My Queue -->
+            <a class="flex items-center gap-sm bg-secondary-container text-on-secondary-container border-l-4 border-primary rounded-r-full py-3 px-md text-label-md font-label-md hover:bg-surface-container-high transition-all" href="/tickets/my-queue">
+                <span class="material-symbols-outlined">assignment_ind</span>
+                My Queue
+            </a>
+        </li>
+        <li>
+            <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md text-label-md font-label-md hover:bg-surface-container-high transition-all" href="/reports">
+                <span class="material-symbols-outlined">analytics</span>
+                Reports
+            </a>
+        </li>
+        <li>
+            <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md text-label-md font-label-md hover:bg-surface-container-high transition-all" href="/team">
+                <span class="material-symbols-outlined">group</span>
+                Team
+            </a>
+        </li>
+        <li>
+            <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md text-label-md font-label-md hover:bg-surface-container-high transition-all" href="/settings">
+                <span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+        </li>
+    </ul>
+    
+    <!-- Footer Navigation -->
+    <ul class="flex flex-col pr-md mt-auto border-t border-outline-variant pt-md">
+        <li>
+            <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md text-label-md font-label-md hover:bg-surface-container-high transition-all" href="/support">
+                <span class="material-symbols-outlined">contact_support</span>
+                Support
+            </a>
+        </li>
+        <li>
+            <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md text-label-md font-label-md hover:bg-surface-container-high transition-all" href="/logout">
+                <span class="material-symbols-outlined">logout</span>
+                Log Out
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<!-- TopNavBar Component -->
+<header class="fixed top-0 left-[280px] right-0 z-40 h-16 bg-surface border-b border-outline-variant flex items-center px-gutter">
+    <div class="flex items-center gap-md flex-1">
+        <a href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}" class="flex items-center gap-xs text-primary hover:opacity-80 transition-opacity">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-headline-sm font-headline-sm font-bold">Tabalux SAS</span>
+        </a>
+    </div>
+    
+    <!-- Search Bar -->
+    <div class="flex-1 max-w-md mx-auto">
+        <div class="relative">
+            <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+            <input id="searchInput" type="text" placeholder="Search in my queue..." class="w-full pl-10 pr-sm py-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+    </div>
+    
+    <!-- User Profile -->
+    <div class="flex items-center gap-md flex-1 justify-end">
+        <button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low transition-colors relative">
+            <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+        </button>
+        <div class="flex items-center gap-sm">
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-md font-bold">
+                {{ user.username[0]|upper }}
+            </div>
+            <div class="text-right">
+                <p class="text-label-md font-label-md font-bold text-on-surface">{{ user.full_name or user.username }}</p>
+                <p class="text-label-sm font-label-sm text-on-surface-variant">{{ user.role|title }}</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="ml-[280px] mt-16 p-gutter min-h-screen">
+    <!-- Page Header -->
+    <div class="mb-lg">
+        <div class="flex items-center gap-sm mb-xs">
+            <a href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}" class="text-on-surface-variant hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <h1 class="text-headline-lg font-headline-lg text-on-surface">My Queue</h1>
+        </div>
+        <p class="text-body-md font-body-md text-on-surface-variant">Tickets assigned to {{ user.full_name or user.username }}</p>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-gutter">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+            <div class="flex items-center justify-between mb-sm">
+                <p class="text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">Total Assigned</p>
+                <span class="material-symbols-outlined text-primary">assignment</span>
+            </div>
+            <h3 class="text-display-lg font-display-lg text-on-surface">{{ tickets|length }}</h3>
+            <p class="text-body-sm font-body-sm text-on-surface-variant mt-xs">Active tickets</p>
+        </div>
+        
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+            <div class="flex items-center justify-between mb-sm">
+                <p class="text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">In Progress</p>
+                <span class="material-symbols-outlined text-[#f59e0b]">pending</span>
+            </div>
+            <h3 class="text-display-lg font-display-lg text-on-surface">{{ tickets|selectattr('status', 'equalto', 'in_progress')|list|length }}</h3>
+            <p class="text-body-sm font-body-sm text-on-surface-variant mt-xs">Currently working</p>
+        </div>
+        
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+            <div class="flex items-center justify-between mb-sm">
+                <p class="text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">Pending</p>
+                <span class="material-symbols-outlined text-error">error</span>
+            </div>
+            <h3 class="text-display-lg font-display-lg text-on-surface">{{ tickets|selectattr('status', 'equalto', 'open')|list|length }}</h3>
+            <p class="text-body-sm font-body-sm text-on-surface-variant mt-xs">Awaiting action</p>
+        </div>
+    </div>
+    
+    <!-- Filters Bar -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md mb-gutter">
+        <div class="flex flex-wrap items-center gap-md">
+            <div class="flex-1 min-w-[200px]">
+                <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs">Priority</label>
+                <select id="priorityFilter" class="w-full px-sm py-sm bg-surface border border-outline-variant rounded-lg text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                    <option value="all">All Priorities</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+            
+            <div class="flex-1 min-w-[200px]">
+                <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs">Status</label>
+                <select id="statusFilter" class="w-full px-sm py-sm bg-surface border border-outline-variant rounded-lg text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                    <option value="all">All Status</option>
+                    <option value="open">Open</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="pending">Pending</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+            </div>
+            
+            <div class="flex items-end gap-sm">
+                <button id="resetFilters" class="px-md py-sm bg-surface-container border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container-high transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">filter_alt_off</span>
+                </button>
+                <button id="refreshButton" class="px-md py-sm bg-primary text-on-primary rounded-lg text-label-md font-label-md hover:opacity-90 transition-opacity shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]">refresh</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="mt-md">
+            <p class="text-body-sm font-body-sm text-on-surface-variant">
+                Showing <span id="resultsCount" class="font-bold text-on-surface">{{ tickets|length }} tickets</span>
+            </p>
+        </div>
+    </div>
+    
+    <!-- Tickets Table -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+        {% if tickets %}
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-surface-container-high border-b border-outline-variant">
+                    <tr>
+                        <th class="text-left px-md py-sm">
+                            <button data-sort="id" class="flex items-center gap-xs text-label-md font-label-md text-on-surface hover:text-primary transition-colors">
+                                ID
+                                <span class="material-symbols-outlined text-[16px] sort-icon">unfold_more</span>
+                            </button>
+                        </th>
+                        <th class="text-left px-md py-sm">
+                            <button data-sort="subject" class="flex items-center gap-xs text-label-md font-label-md text-on-surface hover:text-primary transition-colors">
+                                Subject
+                                <span class="material-symbols-outlined text-[16px] sort-icon">unfold_more</span>
+                            </button>
+                        </th>
+                        <th class="text-left px-md py-sm">
+                            <button data-sort="priority" class="flex items-center gap-xs text-label-md font-label-md text-on-surface hover:text-primary transition-colors">
+                                Priority
+                                <span class="material-symbols-outlined text-[16px] sort-icon">unfold_more</span>
+                            </button>
+                        </th>
+                        <th class="text-left px-md py-sm">
+                            <button data-sort="status" class="flex items-center gap-xs text-label-md font-label-md text-on-surface hover:text-primary transition-colors">
+                                Status
+                                <span class="material-symbols-outlined text-[16px] sort-icon">unfold_more</span>
+                            </button>
+                        </th>
+                        <th class="text-left px-md py-sm">
+                            <button data-sort="client" class="flex items-center gap-xs text-label-md font-label-md text-on-surface hover:text-primary transition-colors">
+                                Client
+                                <span class="material-symbols-outlined text-[16px] sort-icon">unfold_more</span>
+                            </button>
+                        </th>
+                        <th class="text-left px-md py-sm text-label-md font-label-md text-on-surface">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in tickets %}
+                    <tr data-ticket-row 
+                        data-priority="{{ ticket.priority }}" 
+                        data-status="{{ ticket.status }}" 
+                        data-client="{{ ticket.client_name }}"
+                        data-id="{{ ticket.id }}"
+                        data-subject="{{ ticket.subject }}"
+                        class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+                        <td class="px-md py-sm">
+                            <span class="text-body-md font-body-md font-mono text-primary">{{ ticket.id }}</span>
+                        </td>
+                        <td class="px-md py-sm">
+                            <span class="text-body-md font-body-md text-on-surface">{{ ticket.subject }}</span>
+                        </td>
+                        <td class="px-md py-sm">
+                            <span class="inline-flex items-center px-xs py-[2px] rounded text-label-sm font-label-sm
+                                {% if ticket.priority == 'critical' %}bg-error-container text-on-error-container
+                                {% elif ticket.priority == 'high' %}bg-[#fef3c7] text-[#92400e]
+                                {% elif ticket.priority == 'medium' %}bg-secondary-container text-on-secondary-container
+                                {% else %}bg-surface-container text-on-surface-variant{% endif %}">
+                                {% if ticket.priority == 'critical' %}<span class="material-symbols-outlined text-[14px] mr-xs">error</span>{% endif %}
+                                {{ ticket.priority_label }}
+                            </span>
+                        </td>
+                        <td class="px-md py-sm">
+                            <span class="inline-flex items-center px-xs py-[2px] rounded text-label-sm font-label-sm
+                                {% if ticket.status == 'open' %}bg-secondary-container text-on-secondary-container
+                                {% elif ticket.status == 'in_progress' %}bg-[#fef3c7] text-[#92400e]
+                                {% elif ticket.status == 'resolved' %}bg-[#dcfce7] text-[#166534]
+                                {% else %}bg-surface-container text-on-surface-variant{% endif %}">
+                                {{ ticket.status_label }}
+                            </span>
+                        </td>
+                        <td class="px-md py-sm">
+                            <span class="text-body-md font-body-md text-on-surface">{{ ticket.client_name }}</span>
+                        </td>
+                        <td class="px-md py-sm">
+                            <a href="/ticket/{{ ticket.id }}" class="inline-flex items-center gap-xs px-sm py-xs text-label-sm font-label-sm text-primary hover:bg-primary-container rounded-lg transition-colors">
+                                <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="p-xl text-center">
+            <span class="material-symbols-outlined text-[64px] text-on-surface-variant opacity-30 block mb-md">inbox</span>
+            <h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">No tickets assigned</h3>
+            <p class="text-body-md font-body-md text-on-surface-variant">You don't have any tickets assigned at the moment</p>
+        </div>
+        {% endif %}
+    </div>
+</main>
+
+<script src="{{ url_for('static', path='/js/filters.js') }}"></script>
+</body>
+</html>

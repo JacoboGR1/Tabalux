@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Tabalux SAS{% endblock %}
+
+{% block content %}
+<div class="bg-surface text-on-surface min-h-screen flex items-center justify-center p-md relative overflow-hidden">
+    <!-- Subtle Background Elements -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-primary-fixed blur-[120px] opacity-40"></div>
+        <div class="absolute top-[80%] -right-[10%] w-[40%] h-[40%] rounded-full bg-secondary-fixed blur-[100px] opacity-30"></div>
+    </div>
+    
+    <!-- Login Card Container -->
+    <div class="relative z-10 w-full max-w-[420px] bg-surface-container-lowest border border-outline-variant shadow-sm rounded-xl p-lg flex flex-col gap-lg">
+        <!-- Header / Branding -->
+        <div class="flex flex-col items-center text-center gap-sm">
+            <div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center mb-xs">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 28px;">confirmation_number</span>
+            </div>
+            <h1 class="font-headline-md text-headline-md text-on-surface">Tabalux SAS</h1>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Sistema de Gestión de Tickets</p>
+        </div>
+        
+        <!-- Login Form -->
+        <form method="POST" action="/login" class="flex flex-col gap-md">
+            <!-- Error Message -->
+            {% if error %}
+            <div class="bg-error-container/10 border border-error rounded-lg p-sm flex items-center gap-sm">
+                <span class="material-symbols-outlined text-error">error</span>
+                <p class="text-body-sm font-body-sm text-error">{{ error }}</p>
+            </div>
+            {% endif %}
+            
+            <!-- Username Field -->
+            <div class="flex flex-col gap-xs">
+                <label class="font-label-md text-label-md text-on-surface" for="username">Usuario</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">person</span>
+                    <input 
+                        class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" 
+                        id="username" 
+                        name="username" 
+                        placeholder="consultor1, gerente1 o cliente1" 
+                        type="text"
+                        required
+                        value="{{ username or '' }}"
+                    />
+                </div>
+            </div>
+            
+            <!-- Password Field -->
+            <div class="flex flex-col gap-xs">
+                <label class="font-label-md text-label-md text-on-surface" for="password">Contraseña</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">lock</span>
+                    <input 
+                        class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" 
+                        id="password" 
+                        name="password" 
+                        type="password"
+                        placeholder="••••••••"
+                        required
+                    />
+                </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <button 
+                class="mt-xs w-full bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-label-md text-label-md rounded-lg py-[14px] flex items-center justify-center gap-xs transition-colors shadow-sm" 
+                type="submit"
+            >
+                Iniciar Sesión
+                <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+            </button>
+        </form>
+        
+        <!-- Footer / Help -->
+        <div class="mt-sm text-center">
+            <p class="font-body-sm text-body-sm text-outline">
+                <strong>Usuarios de prueba:</strong><br>
+                Consultor: consultor1 / consultor123<br>
+                Gerente: gerente1 / gerente123<br>
+                Cliente: cliente1 / cliente123
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

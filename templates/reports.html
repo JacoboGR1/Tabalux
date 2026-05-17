@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Reportes - Tabalux S.A.S.</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="{{ url_for('static', path='/js/tailwind-config.js') }}"></script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased">
+    <!-- SideNavBar -->
+    <nav class="hidden md:flex fixed left-0 top-0 h-full w-[280px] border-r border-outline-variant bg-surface-container-low flex flex-col py-md z-50">
+        <div class="px-md mb-lg">
+            <h1 class="text-headline-md font-headline-md font-bold text-on-surface">Tabalux S.A.S.</h1>
+            <p class="text-body-sm font-body-sm text-on-surface-variant mt-xs">Sistema de Tickets</p>
+        </div>
+        
+        <ul class="flex flex-col flex-1 gap-xs mt-sm text-label-md font-label-md">
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                    Dashboard
+                </a>
+            </li>
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/tickets/all">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">confirmation_number</span>
+                    All Tickets
+                </a>
+            </li>
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/tickets/my-queue">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">assignment_ind</span>
+                    My Queue
+                </a>
+            </li>
+            <li class="pr-md bg-primary-container rounded-r-full">
+                <a class="flex items-center gap-sm text-on-primary-container py-3 px-md" href="/reports">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+                    Reports
+                </a>
+            </li>
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/team">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span>
+                    Team
+                </a>
+            </li>
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/settings">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                    Settings
+                </a>
+            </li>
+        </ul>
+        
+        <ul class="flex flex-col gap-xs mt-auto text-label-md font-label-md">
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/support">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">contact_support</span>
+                    Support
+                </a>
+            </li>
+            <li class="pr-md">
+                <a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/logout">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span>
+                    Log Out
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- TopNavBar -->
+    <header class="fixed top-0 right-0 left-0 z-40 flex items-center justify-between px-md h-16 ml-0 md:ml-[280px] bg-surface border-b border-outline-variant shadow-sm">
+        <div class="flex items-center gap-md">
+            <a href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}" class="flex items-center gap-sm hover:opacity-80 transition-opacity">
+                <span class="material-symbols-outlined text-primary">home</span>
+                <span class="text-headline-sm font-headline-sm font-bold text-primary">Tabalux S.A.S.</span>
+            </a>
+        </div>
+        
+        <div class="flex items-center gap-md ml-auto">
+            <div class="flex items-center gap-sm">
+                <p class="text-label-md font-label-md text-on-surface font-bold">{{ user.full_name or user.username }}</p>
+                <p class="text-label-sm font-label-sm text-on-surface-variant">{{ user.role|title }}</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="ml-0 md:ml-[280px] mt-16 p-md md:p-lg min-h-screen pb-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+            <div>
+                <h2 class="text-headline-lg font-headline-lg text-on-surface">Reportes y Estadísticas</h2>
+                <p class="text-body-md font-body-md text-on-surface-variant mt-xs">Análisis detallado del rendimiento del sistema</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+                <button class="flex items-center gap-xs px-sm py-xs bg-surface-container-lowest border border-outline-variant rounded-lg text-label-md">
+                    <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                    Último mes
+                </button>
+                <button class="flex items-center gap-xs px-sm py-xs bg-primary text-on-primary rounded-lg text-label-md shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]">download</span>
+                    Exportar
+                </button>
+            </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md mb-lg">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+                <div class="flex items-center justify-between mb-sm">
+                    <p class="text-label-sm font-label-sm uppercase text-on-surface-variant">Total Tickets</p>
+                    <span class="material-symbols-outlined text-primary">confirmation_number</span>
+                </div>
+                <h3 class="text-display-lg font-display-lg text-on-surface">{{ total_tickets }}</h3>
+                <p class="text-body-sm text-on-surface-variant mt-xs">Todos los tiempos</p>
+            </div>
+            
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+                <div class="flex items-center justify-between mb-sm">
+                    <p class="text-label-sm font-label-sm uppercase text-on-surface-variant">Abiertos</p>
+                    <span class="material-symbols-outlined text-[#3b82f6]">pending</span>
+                </div>
+                <h3 class="text-display-lg font-display-lg text-on-surface">{{ open_tickets }}</h3>
+                <p class="text-body-sm text-on-surface-variant mt-xs">Requieren atención</p>
+            </div>
+            
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+                <div class="flex items-center justify-between mb-sm">
+                    <p class="text-label-sm font-label-sm uppercase text-on-surface-variant">Cerrados</p>
+                    <span class="material-symbols-outlined text-[#10b981]">check_circle</span>
+                </div>
+                <h3 class="text-display-lg font-display-lg text-on-surface">{{ closed_tickets }}</h3>
+                <p class="text-body-sm text-on-surface-variant mt-xs">Resueltos exitosamente</p>
+            </div>
+            
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+                <div class="flex items-center justify-between mb-sm">
+                    <p class="text-label-sm font-label-sm uppercase text-on-surface-variant">Tasa de Resolución</p>
+                    <span class="material-symbols-outlined text-[#10b981]">trending_up</span>
+                </div>
+                <h3 class="text-display-lg font-display-lg text-on-surface">{% if total_tickets > 0 %}{{ ((closed_tickets / total_tickets) * 100)|round(1) }}%{% else %}0%{% endif %}</h3>
+                <p class="text-body-sm text-on-surface-variant mt-xs">Eficiencia del equipo</p>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-md mb-lg">
+            <!-- Tickets por Prioridad -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+                <h3 class="text-headline-sm font-headline-sm text-on-surface mb-md">Tickets por Prioridad</h3>
+                <div class="space-y-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-sm">
+                            <div class="w-3 h-3 rounded-full bg-error"></div>
+                            <span class="text-body-md">Crítica</span>
+                        </div>
+                        <span class="text-body-md font-bold">{{ tickets|selectattr('priority', 'equalto', 'critical')|list|length }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-sm">
+                            <div class="w-3 h-3 rounded-full bg-[#f59e0b]"></div>
+                            <span class="text-body-md">Alta</span>
+                        </div>
+                        <span class="text-body-md font-bold">{{ tickets|selectattr('priority', 'equalto', 'high')|list|length }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-sm">
+                            <div class="w-3 h-3 rounded-full bg-[#3b82f6]"></div>
+                            <span class="text-body-md">Media</span>
+                        </div>
+                        <span class="text-body-md font-bold">{{ tickets|selectattr('priority', 'equalto', 'medium')|list|length }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-sm">
+                            <div class="w-3 h-3 rounded-full bg-[#6b7280]"></div>
+                            <span class="text-body-md">Baja</span>
+                        </div>
+                        <span class="text-body-md font-bold">{{ tickets|selectattr('priority', 'equalto', 'low')|list|length }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tickets por Estado -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+                <h3 class="text-headline-sm font-headline-sm text-on-surface mb-md">Tickets por Estado</h3>
+                <div class="space-y-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-sm">
+                            <div class="w-3 h-3 rounded-full bg-[#3b82f6]"></div>
+                            <span class="text-body-md">Abierto</span>
+                        </div>
+                        <span class="text-body-md font-bold">{{ tickets|selectattr('status', 'equalto', 'open')|list|length }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-sm">
+                            <div class="w-3 h-3 rounded-full bg-[#f59e0b]"></div>
+                            <span class="text-body-md">En Progreso</span>
+                        </div>
+                        <span class="text-body-md font-bold">{{ tickets|selectattr('status', 'equalto', 'in_progress')|list|length }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-sm">
+                            <div class="w-3 h-3 rounded-full bg-[#10b981]"></div>
+                            <span class="text-body-md">Resuelto</span>
+                        </div>
+                        <span class="text-body-md font-bold">{{ tickets|selectattr('status', 'equalto', 'resolved')|list|length }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-sm">
+                            <div class="w-3 h-3 rounded-full bg-[#8b5cf6]"></div>
+                            <span class="text-body-md">Pendiente</span>
+                        </div>
+                        <span class="text-body-md font-bold">{{ tickets|selectattr('status', 'equalto', 'pending')|list|length }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+            <h3 class="text-headline-sm font-headline-sm text-on-surface mb-md">Actividad Reciente</h3>
+            <div class="space-y-sm">
+                {% for ticket in tickets[:5] %}
+                <div class="flex items-center justify-between py-sm border-b border-outline-variant last:border-0">
+                    <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-on-surface-variant">description</span>
+                        <div>
+                            <p class="text-body-md font-bold">{{ ticket.id }}</p>
+                            <p class="text-body-sm text-on-surface-variant">{{ ticket.subject }}</p>
+                        </div>
+                    </div>
+                    <span class="text-body-sm text-on-surface-variant">{{ ticket.created_at }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>

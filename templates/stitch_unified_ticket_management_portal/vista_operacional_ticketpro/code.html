@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Operational Supervision Dashboard - Tabalux SAS</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "primary-fixed": "#dbe1ff",
+                        "tertiary-container": "#bc4800",
+                        "on-surface": "#191c1e",
+                        "on-primary-container": "#eeefff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#00174b",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#d3e4fe",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container": "#eceef0",
+                        "primary-container": "#2563eb",
+                        "tertiary": "#943700",
+                        "outline": "#737686",
+                        "secondary-container": "#d0e1fb",
+                        "tertiary-fixed": "#ffdbcd",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "outline-variant": "#c3c6d7",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fb",
+                        "secondary": "#505f76",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#0053db",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-background": "#191c1e",
+                        "on-tertiary-container": "#ffede6",
+                        "error": "#ba1a1a",
+                        "primary": "#004ac6",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-primary": "#b4c5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#54647a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-surface-variant": "#434655",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-fixed": "#360f00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "container-max": "1440px",
+                        "lg": "40px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "sidebar-width": "280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex docked fixed left-0 top-0 h-full w-[280px] border-r border-outline-variant bg-surface-container-low flex flex-col py-md z-50">
+<!-- Header -->
+<div class="px-md mb-lg">
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface">Consulting Group</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-xs">Enterprise Tier</p>
+</div>
+<!-- Create Ticket CTA -->
+<div class="px-md mb-md" style="display: none;">
+<button class="w-full flex items-center justify-center gap-base bg-primary text-on-primary rounded-lg py-sm px-md text-label-md font-label-md hover:bg-surface-tint transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                Create New Ticket
+            </button>
+</div>
+<!-- Main Navigation -->
+<ul class="flex flex-col flex-1 gap-xs mt-sm text-label-md font-label-md">
+<!-- Active Tab -->
+<li class="pr-md">
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<!-- Inactive Tabs -->
+<li class="pr-md">
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/tickets/all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">confirmation_number</span>
+                    All Tickets
+                </a>
+</li>
+<li class="pr-md">
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/tickets/my-queue">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">assignment_ind</span>
+                    My Queue
+                </a>
+</li>
+<li class="pr-md">
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/reports">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+                    Reports
+                </a>
+</li>
+<li class="pr-md">
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/team">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span>
+                    Team
+                </a>
+</li>
+<li class="pr-md">
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/settings">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<!-- Footer Navigation -->
+<ul class="flex flex-col gap-xs mt-auto text-label-md font-label-md">
+<li class="pr-md">
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/support">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">contact_support</span>
+                    Support
+                </a>
+</li>
+<li class="pr-md">
+<a class="flex items-center gap-sm text-on-surface-variant py-3 px-md hover:bg-surface-container-high transition-all rounded-r-full" href="/logout">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span>
+                    Log Out
+                </a>
+</li>
+</ul>
+</nav>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 left-0 z-40 flex items-center justify-between px-md h-16 ml-0 md:ml-[280px] bg-surface border-b border-outline-variant shadow-sm transition-colors">
+<!-- Left: Logo/Home Button -->
+<div class="flex items-center gap-md">
+<a href="{% if user.role == 'consultor' %}/dashboard/consultor{% elif user.role == 'manager' %}/dashboard/ejecutivo{% else %}/cliente/dashboard{% endif %}" class="flex items-center gap-sm hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">home</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary">Tabalux SAS</span>
+</a>
+</div>
+<!-- Center: Search Bar -->
+<div class="flex items-center flex-1 max-w-md mx-auto">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-[40px] pr-sm py-sm text-body-sm font-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-on-surface-variant" placeholder="Search tickets, users, or articles..." type="text"/>
+</div>
+</div>
+<!-- Trailing Icon Actions & Profile -->
+<div class="flex items-center gap-md ml-auto">
+<div class="flex items-center gap-base">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors relative">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-sm cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="Executive User Profile" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a corporate executive in a modern, well-lit office setting. The lighting is soft and bright, emphasizing a clean, authoritative, and trustworthy demeanor. The individual is dressed in minimal, high-end business attire against a subtly blurred, neutral-toned background to maintain focus. The overall aesthetic is aligned with a premium SaaS platform's calm authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBDicncbnQzFgKjIJsIxZtRc4EUV86VI5uJqMwB6AAqOa0fPPEqijWE0pMnsZVinBTSFP1UmbwHxXD-iBsdNnUiJj68_hd9Zv4_GsX-3eIKcCuxUgjQGtSmh2s7scgjgvjnXIWmHYhaDJND6_kgHvknjSlStb0b5q8Zp5-_hv536tSOrWfxpoGbRoermK_oaQ8Da5mMxWWJHr8tGGa-XYLYJnfCwuwpwIyO8uRZqnIO_BKQbkOCTUV4EMwCkVDBlHAGsKuHO2GP_6Q"/>
+<div class="hidden lg:block text-left">
+<p class="text-label-md font-label-md text-on-surface font-bold">Sarah Jenkins</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">VP Operations</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-0 md:ml-[280px] mt-16 p-md md:p-lg min-h-screen pb-xl">
+<!-- Page Header & Filters -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Operational Supervision</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-xs">Real-time monitoring of enterprise ticket flow and consultant workload.</p>
+</div>
+<div class="flex flex-wrap items-center gap-sm">
+<button class="flex items-center gap-xs px-sm py-xs bg-surface-container-lowest border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                    Today
+                    <span class="material-symbols-outlined text-[18px] ml-xs">expand_more</span>
+</button>
+<button class="flex items-center gap-xs px-sm py-xs bg-surface-container-lowest border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                    All Regions
+                    <span class="material-symbols-outlined text-[18px] ml-xs">expand_more</span>
+</button>
+<button class="flex items-center gap-xs px-sm py-xs bg-primary-container text-on-primary-container rounded-lg text-label-md font-label-md hover:bg-primary hover:text-on-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                    Live Sync
+                </button>
+</div>
+</div>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-lg">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-10">
+<span class="material-symbols-outlined text-[48px] text-on-surface">confirmation_number</span>
+</div>
+<p class="text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">Active Tickets</p>
+<div class="flex items-baseline gap-sm mt-xs">
+<h3 class="text-display-lg font-display-lg text-on-surface">1,248</h3>
+<span class="flex items-center text-label-sm font-label-sm text-[#166534] bg-[#dcfce7] px-xs py-[2px] rounded">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 12%
+                    </span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-sm">vs. yesterday (1,114)</p>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-10">
+<span class="material-symbols-outlined text-[48px] text-on-surface">timer</span>
+</div>
+<p class="text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">Avg Response Time</p>
+<div class="flex items-baseline gap-sm mt-xs">
+<h3 class="text-display-lg font-display-lg text-on-surface">14<span class="text-headline-md font-headline-md text-on-surface-variant ml-xs">min</span></h3>
+<span class="flex items-center text-label-sm font-label-sm text-[#166534] bg-[#dcfce7] px-xs py-[2px] rounded">
+<span class="material-symbols-outlined text-[14px]">trending_down</span> 2m
+                    </span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-sm">Target: &lt; 15 min</p>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-10">
+<span class="material-symbols-outlined text-[48px] text-error">warning</span>
+</div>
+<p class="text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">Critical Queue Size</p>
+<div class="flex items-baseline gap-sm mt-xs">
+<h3 class="text-display-lg font-display-lg text-error">42</h3>
+<span class="flex items-center text-label-sm font-label-sm text-[#991b1b] bg-[#fee2e2] px-xs py-[2px] rounded">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 8
+                    </span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-sm">Requires immediate routing</p>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-md opacity-10">
+<span class="material-symbols-outlined text-[48px] text-on-surface">gavel</span>
+</div>
+<p class="text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">SLA Breach Risk</p>
+<div class="flex items-baseline gap-sm mt-xs">
+<h3 class="text-display-lg font-display-lg text-tertiary-container">1.8<span class="text-headline-md font-headline-md text-on-surface-variant ml-xs">%</span></h3>
+<span class="flex items-center text-label-sm font-label-sm text-[#991b1b] bg-[#fee2e2] px-xs py-[2px] rounded">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> 0.4%
+                    </span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-sm">18 tickets nearing threshold</p>
+</div>
+</div>
+<!-- Bento Grid: Charts & Alerts -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-lg">
+<!-- Distribution by Consultant (Stacked Bar Chart Simulation) -->
+<div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-md">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Distribution by Consultant</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Volume and priority breakdown per active agent.</p>
+</div>
+<button class="text-primary hover:bg-surface-container-low p-xs rounded transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Chart Legend -->
+<div class="flex items-center gap-md mb-lg text-label-sm font-label-sm text-on-surface-variant">
+<div class="flex items-center gap-xs"><div class="w-3 h-3 rounded-sm bg-error"></div> Critical</div>
+<div class="flex items-center gap-xs"><div class="w-3 h-3 rounded-sm bg-tertiary-container"></div> High</div>
+<div class="flex items-center gap-xs"><div class="w-3 h-3 rounded-sm bg-primary"></div> Normal</div>
+<div class="flex items-center gap-xs"><div class="w-3 h-3 rounded-sm bg-secondary-fixed"></div> Low</div>
+</div>
+<!-- Simulated Bars -->
+<div class="flex-1 flex flex-col gap-md justify-center">
+<!-- Agent 1 -->
+<div class="flex items-center gap-md">
+<div class="w-24 text-right text-label-md font-label-md text-on-surface truncate">M. Scott</div>
+<div class="flex-1 h-6 bg-surface-container flex rounded overflow-hidden">
+<div class="bg-error h-full transition-all duration-500" style="width: 15%;"></div>
+<div class="bg-tertiary-container h-full transition-all duration-500" style="width: 25%;"></div>
+<div class="bg-primary h-full transition-all duration-500" style="width: 40%;"></div>
+<div class="bg-secondary-fixed h-full transition-all duration-500" style="width: 20%;"></div>
+</div>
+<div class="w-12 text-label-md font-label-md text-on-surface-variant">42</div>
+</div>
+<!-- Agent 2 -->
+<div class="flex items-center gap-md">
+<div class="w-24 text-right text-label-md font-label-md text-on-surface truncate">D. Schrute</div>
+<div class="flex-1 h-6 bg-surface-container flex rounded overflow-hidden">
+<div class="bg-error h-full transition-all duration-500" style="width: 5%;"></div>
+<div class="bg-tertiary-container h-full transition-all duration-500" style="width: 15%;"></div>
+<div class="bg-primary h-full transition-all duration-500" style="width: 60%;"></div>
+<div class="bg-secondary-fixed h-full transition-all duration-500" style="width: 10%;"></div>
+</div>
+<div class="w-12 text-label-md font-label-md text-on-surface-variant">38</div>
+</div>
+<!-- Agent 3 -->
+<div class="flex items-center gap-md">
+<div class="w-24 text-right text-label-md font-label-md text-on-surface truncate">J. Halpert</div>
+<div class="flex-1 h-6 bg-surface-container flex rounded overflow-hidden">
+<div class="bg-error h-full transition-all duration-500" style="width: 0%;"></div>
+<div class="bg-tertiary-container h-full transition-all duration-500" style="width: 10%;"></div>
+<div class="bg-primary h-full transition-all duration-500" style="width: 30%;"></div>
+<div class="bg-secondary-fixed h-full transition-all duration-500" style="width: 40%;"></div>
+</div>
+<div class="w-12 text-label-md font-label-md text-on-surface-variant">28</div>
+</div>
+<!-- Agent 4 -->
+<div class="flex items-center gap-md">
+<div class="w-24 text-right text-label-md font-label-md text-on-surface truncate">P. Beesly</div>
+<div class="flex-1 h-6 bg-surface-container flex rounded overflow-hidden">
+<div class="bg-error h-full transition-all duration-500" style="width: 10%;"></div>
+<div class="bg-tertiary-container h-full transition-all duration-500" style="width: 20%;"></div>
+<div class="bg-primary h-full transition-all duration-500" style="width: 50%;"></div>
+<div class="bg-secondary-fixed h-full transition-all duration-500" style="width: 15%;"></div>
+</div>
+<div class="w-12 text-label-md font-label-md text-on-surface-variant">34</div>
+</div>
+</div>
+</div>
+<!-- Bottleneck Alerts -->
+<div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-md">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">System Alerts</h3>
+<span class="bg-error-container text-on-error-container text-label-sm font-label-sm px-xs py-[2px] rounded-full">3 New</span>
+</div>
+<div class="flex flex-col gap-sm flex-1 overflow-y-auto pr-xs">
+<!-- Alert 1 -->
+<div class="p-sm bg-surface rounded-lg border-l-4 border-error flex gap-sm items-start">
+<span class="material-symbols-outlined text-error mt-[2px]">error</span>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Database Latency High</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-[2px]">EU-West-1 region experiencing &gt;500ms query times. Impacting ticket retrieval.</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">Just now</p>
+</div>
+</div>
+<!-- Alert 2 -->
+<div class="p-sm bg-surface rounded-lg border-l-4 border-tertiary-container flex gap-sm items-start">
+<span class="material-symbols-outlined text-tertiary-container mt-[2px]">warning</span>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Queue Overflow Risk</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-[2px]">Tier 2 Support queue has exceeded capacity threshold by 15%.</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">12 mins ago</p>
+</div>
+</div>
+<!-- Alert 3 -->
+<div class="p-sm bg-surface rounded-lg border-l-4 border-primary flex gap-sm items-start">
+<span class="material-symbols-outlined text-primary mt-[2px]">info</span>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Shift Change Approaching</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-[2px]">APAC shift ending in 30 minutes. 45 tickets pending handover.</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">45 mins ago</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-md py-sm text-label-md font-label-md text-primary hover:bg-surface-container-low rounded transition-colors text-center">
+                    View All Alerts
+                </button>
+</div>
+</div>
+<!-- Workload Heatmap -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm mb-lg overflow-x-auto">
+<div class="flex items-center justify-between mb-md min-w-[800px]">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Weekly Workload Heatmap</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Ticket generation volume by day and hour.</p>
+</div>
+<div class="flex items-center gap-xs text-label-sm font-label-sm text-on-surface-variant">
+                    Low <div class="w-24 h-3 rounded-full bg-gradient-to-r from-surface-container to-primary"></div> High
+                </div>
+</div>
+<!-- Simulated Heatmap Grid -->
+<div class="min-w-[800px]">
+<div class="grid grid-cols-[80px_repeat(7,_1fr)] gap-xs mb-xs text-label-sm font-label-sm text-on-surface-variant text-center">
+<div></div>
+<div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+</div>
+<!-- Time Rows -->
+<div class="grid grid-cols-[80px_repeat(7,_1fr)] gap-xs mb-xs">
+<div class="text-label-sm font-label-sm text-on-surface-variant flex items-center justify-end pr-sm">08:00</div>
+<div class="h-8 rounded bg-primary-fixed opacity-60 hover:opacity-100 transition-opacity cursor-pointer" title="Volume: 45"></div>
+<div class="h-8 rounded bg-primary-fixed opacity-70 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-fixed-dim opacity-80 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-container opacity-90 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-fixed opacity-50 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-surface-container hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-surface-container hover:opacity-100 transition-opacity cursor-pointer"></div>
+</div>
+<div class="grid grid-cols-[80px_repeat(7,_1fr)] gap-xs mb-xs">
+<div class="text-label-sm font-label-sm text-on-surface-variant flex items-center justify-end pr-sm">10:00</div>
+<div class="h-8 rounded bg-primary-container opacity-90 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary opacity-80 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary opacity-100 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary opacity-90 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-container opacity-80 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-fixed opacity-40 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-surface-container hover:opacity-100 transition-opacity cursor-pointer"></div>
+</div>
+<div class="grid grid-cols-[80px_repeat(7,_1fr)] gap-xs mb-xs">
+<div class="text-label-sm font-label-sm text-on-surface-variant flex items-center justify-end pr-sm">13:00</div>
+<div class="h-8 rounded bg-primary-fixed-dim opacity-80 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-container opacity-90 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-container opacity-100 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-fixed-dim opacity-80 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-fixed opacity-60 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-surface-container hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-surface-container hover:opacity-100 transition-opacity cursor-pointer"></div>
+</div>
+<div class="grid grid-cols-[80px_repeat(7,_1fr)] gap-xs">
+<div class="text-label-sm font-label-sm text-on-surface-variant flex items-center justify-end pr-sm">16:00</div>
+<div class="h-8 rounded bg-primary-fixed opacity-50 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-fixed opacity-40 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-fixed opacity-60 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-primary-fixed opacity-50 hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-surface-container hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-surface-container hover:opacity-100 transition-opacity cursor-pointer"></div>
+<div class="h-8 rounded bg-surface-container hover:opacity-100 transition-opacity cursor-pointer"></div>
+</div>
+</div>
+</div>
+<!-- Critical Tickets Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-md border-b border-surface-container-high flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Critical Tickets Requiring Action</h3>
+<button class="text-label-md font-label-md text-primary flex items-center gap-xs hover:underline">
+                    View Full Queue <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[900px]">
+<thead class="bg-surface-container-low border-b border-surface-container-high">
+<tr>
+<th class="p-md text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">Ticket ID</th>
+<th class="p-md text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">Subject</th>
+<th class="p-md text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">Assignee</th>
+<th class="p-md text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">Time in Queue</th>
+<th class="p-md text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider">Status</th>
+<th class="p-md text-label-sm font-label-sm uppercase text-on-surface-variant tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high">
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="p-md text-body-sm font-body-sm text-on-surface font-medium">#TK-8892</td>
+<td class="p-md text-body-sm font-body-sm text-on-surface max-w-xs truncate">Payment Gateway API Failure</td>
+<td class="p-md text-body-sm font-body-sm text-on-surface-variant">Unassigned</td>
+<td class="p-md text-body-sm font-body-sm text-error font-medium">4h 12m</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded text-label-sm font-label-sm bg-error-container text-on-error-container">Critical</span>
+</td>
+<td class="p-md text-right">
+<button class="text-label-sm font-label-sm bg-primary text-on-primary px-sm py-xs rounded hover:bg-surface-tint transition-colors opacity-0 group-hover:opacity-100">Assign</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="p-md text-body-sm font-body-sm text-on-surface font-medium">#TK-8895</td>
+<td class="p-md text-body-sm font-body-sm text-on-surface max-w-xs truncate">Enterprise SSO Integration Down</td>
+<td class="p-md text-body-sm font-body-sm text-on-surface-variant">M. Scott</td>
+<td class="p-md text-body-sm font-body-sm text-tertiary-container font-medium">2h 45m</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed">High Priority</span>
+</td>
+<td class="p-md text-right">
+<button class="text-label-sm font-label-sm border border-outline text-on-surface px-sm py-xs rounded hover:bg-surface-container transition-colors opacity-0 group-hover:opacity-100">Escalate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="p-md text-body-sm font-body-sm text-on-surface font-medium">#TK-8901</td>
+<td class="p-md text-body-sm font-body-sm text-on-surface max-w-xs truncate">Data Export Timeout on Reporting Module</td>
+<td class="p-md text-body-sm font-body-sm text-on-surface-variant">J. Halpert</td>
+<td class="p-md text-body-sm font-body-sm text-on-surface-variant">1h 10m</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded text-label-sm font-label-sm bg-error-container text-on-error-container">Critical</span>
+</td>
+<td class="p-md text-right">
+<button class="text-label-sm font-label-sm border border-outline text-on-surface px-sm py-xs rounded hover:bg-surface-container transition-colors opacity-0 group-hover:opacity-100">Escalate</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- JavaScript Files -->
+<script src="/static/js/app.js"></script>
+<script src="/static/js/sidebar-navigation.js"></script>
+<script src="/static/js/dashboard-interactions.js"></script>
+</main>
+</body></html>
